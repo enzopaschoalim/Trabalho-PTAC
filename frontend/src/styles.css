@@ -1,0 +1,368 @@
+:root {
+  --papel: #f3f5f9;
+  --superficie: #ffffff;
+  --tinta: #17202e;
+  --tinta-suave: #556074;
+  --linha: #d3d9e4;
+  --destaque: #3338c9;
+  --destaque-texto: #ffffff;
+  --marca: #f2b01e;
+  --perigo: #b42318;
+  --erro-fundo: #fdeceb;
+  --serif: Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #10141c;
+    --superficie: #1a202b;
+    --tinta: #e8ecf3;
+    --tinta-suave: #9aa5b8;
+    --linha: #2c3445;
+    --destaque: #8e93ff;
+    --destaque-texto: #10141c;
+    --perigo: #ff8a80;
+    --erro-fundo: #3a1b1a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.pagina {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+/* topo */
+.topo {
+  padding: 2rem 0 0;
+  border-bottom: 3px solid var(--tinta);
+  margin-bottom: 1.5rem;
+}
+
+.marca {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.abas {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.aba {
+  background: none;
+  border: none;
+  border-bottom: 4px solid transparent;
+  color: var(--tinta-suave);
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: -3px;
+}
+
+.aba.ativa {
+  color: var(--tinta);
+  border-bottom-color: var(--marca);
+}
+
+/* botões e campos */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--tinta);
+  background: var(--superficie);
+  color: var(--tinta);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--tinta);
+  color: var(--superficie);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primario {
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--destaque-texto);
+  font-weight: 600;
+}
+
+button.primario:hover:not(:disabled) {
+  filter: brightness(1.1);
+  background: var(--destaque);
+  color: var(--destaque-texto);
+}
+
+button.secundario {
+  border-color: var(--linha);
+  color: var(--tinta-suave);
+}
+
+button.perigo {
+  border-color: var(--perigo);
+  color: var(--perigo);
+}
+
+button.perigo:hover:not(:disabled) {
+  background: var(--perigo);
+  color: var(--superficie);
+}
+
+button.pequeno {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+}
+
+button.link {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+button.link:hover:not(:disabled) {
+  background: none;
+  color: var(--destaque);
+  text-decoration: underline;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* barra de busca */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.busca {
+  display: flex;
+  flex: 1 1 320px;
+  gap: 0.5rem;
+}
+
+/* formulários */
+.formulario {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.formulario h2,
+.formulario h4 {
+  margin: 0;
+  font-family: var(--serif);
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .duas-colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* avisos */
+.aviso {
+  margin: 1rem 0;
+  color: var(--tinta-suave);
+}
+
+.aviso.erro {
+  color: var(--perigo);
+  background: var(--erro-fundo);
+  border-left: 4px solid var(--perigo);
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+}
+
+.aviso.erro p {
+  margin: 0 0 0.5rem;
+}
+
+/* lista de notícias */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.noticia {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.noticia:first-child {
+  padding-top: 0;
+}
+
+.categoria {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.55rem;
+  background: var(--marca);
+  color: #17202e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.titulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.resumo {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  color: var(--tinta);
+  line-height: 1.6;
+}
+
+.meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+/* leitura */
+.leitura {
+  margin-top: 1.5rem;
+}
+
+.titulo-grande {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.texto {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+/* comentários */
+.comentarios {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid var(--tinta);
+}
+
+.comentarios h3 {
+  margin: 0 0 1rem;
+  font-family: var(--serif);
+}
+
+.lista-comentarios {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.comentario {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.comentario p {
+  margin: 0 0 0.4rem;
+}
+
+/* autores */
+.autor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.titulo-autor {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.autor .meta {
+  margin: 0;
+}
