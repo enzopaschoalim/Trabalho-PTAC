@@ -1,0 +1,8 @@
+{
+  "name": "api-de-teste",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
